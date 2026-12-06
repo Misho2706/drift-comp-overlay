@@ -14,7 +14,7 @@
 
 local CONFIG = {
   -- web address of the folder with the images (must end with "/")
-  imageBaseUrl = 'https://YOUR-HOST/drift-comp-overlay/img/',
+  imageBaseUrl = 'https://raw.githubusercontent.com/Misho2706/drift-comp-overlay/main/img/',
 
   -- driver names allowed to use the panel besides server admins (lower or upper case is fine)
   admins = {},
