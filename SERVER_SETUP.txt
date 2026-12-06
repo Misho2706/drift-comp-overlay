@@ -1,0 +1,55 @@
+Drift Comp Overlay - server setup (AssettoServer)
+================================================
+
+With this, players don't install anything: the server tells every player with
+Custom Shaders Patch (CSP) to download the script when they join.
+
+Files in this folder
+--------------------
+  drift_comp_overlay.lua  the script
+  img/                    15 images the script shows
+
+1. Put the files online
+-----------------------
+The script and the images need public web addresses. Easiest free option: GitHub.
+  a. Create a free account on github.com and a new PUBLIC repository, e.g. "drift-comp-overlay".
+  b. Upload drift_comp_overlay.lua and the img folder (Add file -> Upload files).
+  c. The files are then available at addresses like:
+       https://raw.githubusercontent.com/<your-name>/drift-comp-overlay/main/drift_comp_overlay.lua
+       https://raw.githubusercontent.com/<your-name>/drift-comp-overlay/main/img/green.png
+Any other web hosting works too, as long as the links download the files directly.
+
+2. Tell the script where the images are
+---------------------------------------
+Open drift_comp_overlay.lua, find this line near the top and put your image folder address
+(ending with "/"):
+    imageBaseUrl = 'https://raw.githubusercontent.com/<your-name>/drift-comp-overlay/main/img/',
+Upload the changed script again. Other settings (size, position, timings, judge names, font,
+admins) are right below it.
+
+3. Add the script to the server
+-------------------------------
+In the AssettoServer folder, open (or create)  cfg/csp_extra_options.ini  and add:
+
+    [SCRIPT_...]
+    SCRIPT = 'https://raw.githubusercontent.com/<your-name>/drift-comp-overlay/main/drift_comp_overlay.lua'
+
+In  cfg/extra_cfg.yml  make sure this is set (it lets the hidden messages through):
+
+    EnableClientMessages: true
+
+Restart the server.
+
+4. Use it
+---------
+  * Players: the semaphore shows at the top of the screen when the admin uses it.
+    They can hide it for themselves: chat app -> extras menu -> "Drift Comp Overlay: show / hide".
+  * Admin: type  /admin <password>  in chat, then open the chat app's extras menu and pick
+    "Drift Comp Overlay (admin)". It has the same buttons as the app's control panel.
+
+Notes
+-----
+  * After changing the script, upload it again. Players get the new version the next time
+    they join (GitHub can take a few minutes to update its links).
+  * Players who still have the Drift Comp Overlay app in apps/lua should remove it, otherwise they
+    may see two overlays. The app and the server script don't talk to each other.
